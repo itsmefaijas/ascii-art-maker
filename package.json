@@ -1,0 +1,1 @@
+{ "name": "ascii-art-maker", "version": "1.0.0", "private": true, "description": "Photo to ASCII/Braille art and banner text with colour HTML and PNG export", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }

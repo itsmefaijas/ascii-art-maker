@@ -96,3 +96,7 @@ footer a{color:var(--blue);font-weight:600}
 .tabs{display:flex;gap:.3rem;margin-bottom:.8rem}.tabs button[aria-selected=true]{background:#1E9FE6;color:#fff;border-color:#1E9FE6}
 pre#out{font-family:ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;line-height:1;font-size:8px;overflow:auto;background:#05121f;color:#e8f6ff;padding:.8rem;border-radius:.5rem;max-height:34rem;white-space:pre}
 .drop{border:2px dashed rgba(30,159,230,.6);border-radius:.8rem;padding:1.2rem;text-align:center;cursor:pointer;display:block}
+
+/* v3 features */
+.presets{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.35rem}.presets button{font:inherit;font-size:.8rem;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:.2rem .6rem;cursor:pointer}
+#video{display:none}

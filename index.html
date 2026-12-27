@@ -18,10 +18,15 @@
 <section class="card">
   <div class="tabs" role="tablist"><button role="tab" data-tab="image" aria-selected="true" type="button">Photo to ASCII</button><button role="tab" data-tab="text" aria-selected="false" type="button">Banner text</button></div>
   <div data-panel="image">
-    <label class="drop" id="drop">Choose or drop a photo<input id="file" type="file" accept="image/*" hidden></label>
+    <label class="drop" id="drop">Choose, drop or paste a photo<input id="file" type="file" accept="image/*" hidden></label>
+    <div class="row"><button type="button" id="cam">Use my camera (live)</button><button type="button" id="snap" hidden>Freeze this frame</button><span class="note" id="camNote"></span></div>
+    <video id="video" playsinline muted hidden></video>
     <div class="row">
-      <label class="field">Style<select id="style"><option value="classic">Classic</option><option value="detailed">Detailed</option><option value="blocks">Blocks ░▒▓█</option><option value="dots">Dots</option><option value="braille">Braille ⣿</option></select></label>
-      <label class="field">Width <output id="colsOut">100</output> characters<input id="cols" type="range" min="20" max="240" value="100"></label>
+      <label class="field">Style<select id="style"><option value="classic">Classic</option><option value="detailed">Detailed</option><option value="blocks">Blocks ░▒▓█</option><option value="dots">Dots</option><option value="braille">Braille ⣿</option><option value="edges">Line drawing (edges)</option><option value="shade">Shade blocks</option><option value="moon">Moon emoji 🌗</option><option value="custom">My own characters</option></select></label>
+      <label class="field" id="customWrap" hidden>Characters, light to dark<input id="custom" value=" .oO@"></label>
+      <label class="field" id="ditherWrap" hidden><span><input id="dither" type="checkbox"> Dither (smoother shading)</span></label>
+      <label class="field">Width <output id="colsOut">100</output> characters<input id="cols" type="range" min="20" max="240" value="100">
+        <span class="presets"><button type="button" data-cols="40">Phone 40</button><button type="button" data-cols="80">README 80</button><button type="button" data-cols="120">Terminal 120</button></span></label>
       <label class="field">Contrast<input id="contrast" type="range" min="0.5" max="2.5" step="0.1" value="1.2"></label>
       <label class="field">Brightness<input id="bright" type="range" min="-0.4" max="0.4" step="0.05" value="0"></label>
       <label class="field"><span><input id="invert" type="checkbox"> Invert (for light text on dark)</span></label>
@@ -33,11 +38,13 @@
       <label class="field">Text (A–Z, 0–9, basic symbols)<textarea id="btext" rows="2">HELLO</textarea></label>
       <label class="field">Fill<select id="fill"><option value="█">█ block</option><option value="#"># hash</option><option value="*">* star</option><option value="@">@ at</option><option value="o">o letter</option></select></label>
       <label class="field">Letter gap<select id="gap"><option>0</option><option selected>1</option><option>2</option></select></label>
+      <label class="field">Frame<select id="frame"><option value="none">None</option><option value="box">Box ┌─┐</option><option value="round">Rounded ╭─╮</option><option value="double">Double ╔═╗</option><option value="heavy">Heavy ┏━┓</option><option value="hash">Hash ###</option><option value="comment">Code comment //</option><option value="shell">Script comment #</option></select></label>
+      <label class="field"><span><input id="shadow" type="checkbox"> Shadow ░</span></label>
     </div>
   </div>
 </section>
 <section class="card">
-  <div class="row"><button id="copy" type="button">Copy text</button><button id="txt" type="button">Save .txt</button><button id="html" type="button">Save .html</button><button id="png" type="button">Save PNG</button><label class="field">Preview size<input id="zoom" type="range" min="4" max="20" value="8"></label><span class="note" id="info"></span></div>
+  <div class="row"><button id="copy" type="button">Copy text</button><button id="md" type="button">Copy for README (Markdown)</button><button id="txt" type="button">Save .txt</button><button id="html" type="button">Save .html</button><button id="png" type="button">Save PNG</button><label class="field">Preview size<input id="zoom" type="range" min="4" max="20" value="8"></label><span class="note" id="info"></span></div>
   <pre id="out" aria-label="ASCII art output"></pre>
 </section>
 </main>
